@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"/>
+  <title>Страховая компания</title>
+  <link rel="stylesheet" href="landing.css"/>
+</head>
+<body>
+
+<!-- ================= ЛЕНДИНГ ================= -->
+<header>
+  <h1>Страховая компания</h1>
+  <div class="header-btns">
+    <button onclick="openAuthModal('login')">Войти</button>
+    <button onclick="openAuthModal('register')">Регистрация</button>
+  </div>
+</header>
+
+<section class="hero">
+  <h2>Надёжная защита для вас и вашей семьи</h2>
+  <p>Оформляйте полисы онлайн, управляйте ими в личном кабинете и подавайте заявки в пару кликов.</p>
+  <button class="big-btn" onclick="openAuthModal('login')">Перейти в личный кабинет</button>
+</section>
+
+<section class="features">
+  <div class="feature">
+    <h3>Быстрое оформление</h3>
+    <p>Рассчитайте стоимость полиса за 30 секунд прямо на сайте.</p>
+  </div>
+  <div class="feature">
+    <h3>Личный кабинет</h3>
+    <p>Храните все полисы, заявки и расчёты в одном месте.</p>
+  </div>
+  <div class="feature">
+    <h3>Поддержка</h3>
+    <p>Агенты оперативно рассматривают страховые случаи и расторжения.</p>
+  </div>
+</section>
+
+<footer>
+  © 2025 Страховая компания. Все права защищены.
+</footer>
+
+<!-- ================= МОДАЛЬНОЕ ОКНО АВТОРИЗАЦИИ ================= -->
+<div id="authModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeAuthModal()">&times;</span>
+    <h2 id="modalTitle">Вход</h2>
+    <select id="authRole">
+      <option value="client">Клиент</option>
+      <option value="agent">Агент</option>
+    </select>
+    <input id="authLogin" placeholder="Логин"/>
+    <input id="authPassword" type="password" placeholder="Пароль"/>
+    <div id="regFields" style="display:none">
+      <input id="regFIO" placeholder="Ф.И.О."/>
+      <input id="regEmail" type="email" placeholder="E-mail"/>
+      <input id="regPhone" type="tel" placeholder="Телефон"/>
+    </div>
+    <button id="authBtn" onclick="tryAuth()">Войти</button>
+    <button id="toggleRegBtn" onclick="toggleReg()">Регистрация</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div id="toastContainer"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
